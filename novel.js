@@ -133,7 +133,9 @@
       'Mathematics and Computing',
       'Math Lover',
       'Trader',
-      'Competitive Programming'
+      'Competitive Programming',
+      'Philosopher',
+      'Writer'
     ];
     let idx = 0;
     setInterval(() => {
