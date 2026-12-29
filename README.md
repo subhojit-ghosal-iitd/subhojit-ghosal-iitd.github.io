@@ -35,6 +35,8 @@ A pure static HTML, CSS, and vanilla JavaScript personal website hosted on GitHu
 ├── your-photo.jpeg              # Author portrait (Chapter I)
 ├── subhojit-cv.pdf              # Resume PDF linked from Chapter III
 ├── icon.png                     # Site favicon
+├── robots.txt                   # Search engine crawler instructions
+├── sitemap.xml                  # XML sitemap for Google, Bing, DuckDuckGo, etc.
 └── README.md                    # Project documentation
 ```
 
