@@ -281,26 +281,9 @@ body.dark-mode .cursor { background-color: #fff; }
     padding-bottom: 10px;
 }
 
-/* Styling for the Quote */
-.bio-box blockquote {
-    border-left: 4px solid #4a90e2; /* Blue accent line */
-    margin: 25px 0;
-    padding: 10px 20px;
-    background: rgba(74, 144, 226, 0.1); /* Very faint blue background */
-    font-style: italic;
-    border-radius: 0 8px 8px 0;
-    color: #444;
-}
-
 /* Dark Mode Adjustments */
 body.dark-mode .bio-box h2 {
     border-bottom: 2px solid rgba(255,255,255,0.1);
-}
-
-body.dark-mode .bio-box blockquote {
-    border-left-color: #f39c12; /* Yellow/Orange accent for dark mode */
-    background: rgba(243, 156, 18, 0.1); /* Faint yellow background */
-    color: #ddd;
 }
 
 /* Dark Mode Overrides for Bio Box */
@@ -311,24 +294,6 @@ body.dark-mode .bio-box {
     box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
 }
 
-.LI-profile-badge {
-    transform: scale(0.75); /* Shrinks it to roughly 250px */
-    transform-origin: top left;
-    margin-top: 15px;
-}
-
-.linkedin-wrapper {
-  position: relative;
-  display: inline-block;
-}
-
-.linkedin-overlay {
-  position: absolute;
-  inset: 0;               /* top:0; left:0; right:0; bottom:0 */
-  z-index: 10;
-  cursor: pointer;
-  background: rgba(0,0,0,0); /* invisible */
-}
 
 /* Email Button Styling (Purple) */
 .resume-button.email-btn {
@@ -356,31 +321,7 @@ body.dark-mode .resume-button.email-btn:hover {
 
 
 
-/* Quote Animation Styles */
-.quote-text {
-    /* font-family: 'Courier New', monospace;  */
-    font-weight: 600;
-    white-space: pre-wrap;
-}
 
-.quote-cursor {
-    display: inline-block;
-    width: 6px;
-    background-color: #4a90e2; /* Matches your blue accent */
-    animation: blink 1s infinite;
-}
-
-/* Dark mode override for cursor */
-body.dark-mode .quote-cursor {
-    background-color: #f39c12; /* Matches your dark mode yellow accent */
-}
-
-/* Ensure the quote box doesn't collapse when text is deleted */
-.bio-box blockquote {
-    min-height: 60px; /* Adjust based on your font size */
-    display: flex;
-    align-items: center; /* Vertically center single-line quotes */
-}
 
 
 /* Responsive styles for mobile devices */

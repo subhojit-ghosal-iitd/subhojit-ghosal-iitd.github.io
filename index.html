@@ -42,19 +42,6 @@
    <div class="content">
       <div class="left">
          <img src="your-photo.jpeg" alt="Subhojit's Photo" class="photo">
-
-         <script src="https://platform.linkedin.com/badges/js/profile.js" async defer></script>
-
-         <div class="linkedin-wrapper">
-            <div class="badge-base LI-profile-badge" data-locale="en_US" data-size="large" data-theme="light"
-               data-type="VERTICAL" data-vanity="subhojit-ghosal-iitd" data-version="v1">
-            </div>
-
-            <!-- Invisible full-cover link -->
-            <a href="https://in.linkedin.com/in/subhojit-ghosal-iitd" target="_blank" class="linkedin-overlay"></a>
-         </div>
-
-
       </div>
       <div class="right">
 
@@ -67,12 +54,6 @@
                I’m endlessly curious about technology and happiest when I’m building something from nothing.
                Fast cars, fast ideas, long roads, deep questions - that’s the rhythm I live in.
             </p>
-            <div class="quotes-wrapper">
-               <h2>My Favorite Quotes</h2>
-               <blockquote>
-                  <span class="quote-text"></span><span class="quote-cursor">&nbsp;</span>
-               </blockquote>
-            </div>
          </div>
          <div class="resume-buttons">
             <a href="subhojit-cv.pdf" target="_blank" class="resume-button one-page">My Resume</a>
@@ -85,93 +66,10 @@
 
 
    <script>
-      // QUOTE TYPEWRITER EFFECT
-      const quoteTextElement = document.querySelector(".quote-text");
-
-      // Edit your quotes here
-      const quotes = [
-         "\"Winning is the most important. Everything is consequence of that\" \n- Ayrton Senna",
-         "\"You can sleep when you're dead\" \n- Max Verstappen",
-      ];
-
-      let quoteIndex = 0;
-      let quoteCharIndex = 0;
-      let isQuoteDeleting = false;
-
-      function typeQuoteEffect() {
-         const currentQuote = quotes[quoteIndex];
-
-         if (isQuoteDeleting) {
-            // Deleting text
-            quoteTextElement.textContent = currentQuote.substring(0, quoteCharIndex - 1);
-            quoteCharIndex--;
-         } else {
-            // Typing text
-            quoteTextElement.textContent = currentQuote.substring(0, quoteCharIndex + 1);
-            quoteCharIndex++;
-         }
-
-         let typeSpeed = 50; // Normal typing speed
-
-         if (isQuoteDeleting) {
-            typeSpeed = 30; // Faster deleting speed
-         }
-
-         if (!isQuoteDeleting && quoteCharIndex === currentQuote.length) {
-            typeSpeed = 5000; // WAIT 5 SECONDS after finishing a quote
-            isQuoteDeleting = true;
-         } else if (isQuoteDeleting && quoteCharIndex === 0) {
-            isQuoteDeleting = false;
-            quoteIndex = (quoteIndex + 1) % quotes.length; // Move to next quote
-            typeSpeed = 500; // Short pause before typing next one
-         }
-
-         setTimeout(typeQuoteEffect, typeSpeed);
-      }
-
-      // Start the effect when the DOM is fully loaded
-      document.addEventListener('DOMContentLoaded', typeQuoteEffect);
-   </script>
-
-
-   <script>
       const checkbox = document.getElementById("checkbox");
 
       checkbox.addEventListener("change", () => {
          document.body.classList.toggle("dark-mode");
-         const isDarkMode = document.body.classList.contains("dark-mode");
-
-         // 1. Target the wrapper, not the badge itself
-         const wrapper = document.querySelector(".linkedin-wrapper");
-
-         if (wrapper) {
-            // 2. Nuke the old content and rebuild it from scratch
-            // This ensures no old 'iframe' junk is left behind to confuse the script
-            wrapper.innerHTML = `
-            <div class="badge-base LI-profile-badge" 
-                 data-locale="en_US" 
-                 data-size="large" 
-                 data-theme="${isDarkMode ? 'dark' : 'light'}" 
-                 data-type="VERTICAL" 
-                 data-vanity="subhojit-ghosal-iitd" 
-                 data-version="v1">
-               <a class="badge-base__link LI-simple-link" href="https://in.linkedin.com/in/subhojit-ghosal-iitd?trk=profile-badge"></a>
-            </div>
-            <a href="https://in.linkedin.com/in/subhojit-ghosal-iitd" target="_blank" class="linkedin-overlay"></a>
-         `;
-
-            // 3. Remove the old script tag if it exists
-            const oldScript = document.querySelector('script[src*="profile.js"]');
-            if (oldScript) oldScript.remove();
-
-            // 4. Create a NEW script tag with a timestamp
-            // The '?v=' + Date.now() forces the browser to reload and execute it fresh
-            const newScript = document.createElement("script");
-            newScript.src = "https://platform.linkedin.com/badges/js/profile.js?v=" + Date.now();
-            newScript.async = true;
-            newScript.defer = true;
-            document.body.appendChild(newScript);
-         }
       });
    </script>
 
@@ -179,7 +77,7 @@
    <script>
       // TYPEWRITER EFFECT
       const textElement = document.querySelector(".typewriter-text");
-      const phrases = ["Subhojit_Ghosal", "Maths_and_Computing", "IIT_Delhi"];
+      const phrases = ["Subhojit_Ghosal", "Maths_and_Computing", "IIT_Delhi", "Math_Lover", "Trader"];
 
       let phraseIndex = 0;
       let charIndex = 0;
