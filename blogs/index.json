@@ -6,6 +6,12 @@
   },
   "posts": [
     {
+      "file": "quant-prep.html",
+      "title": "Quant Prep",
+      "tags": ["quant", "math"],
+      "excerpt": "Guidance from my own OA and interview experiences along with takeaways from my fellow friends..."
+    },
+    {
       "file": "finding-love.html",
       "title": "Finding Love",
       "tags": ["life"],
