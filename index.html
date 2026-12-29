@@ -1,121 +1,215 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-   <meta charset="UTF-8">
-   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>Subhojit Ghosal - IIT Delhi</title>
-   <meta name="description" content="Subhojit Ghosal's personal webpage. Explore my notes, blogs, and quant resources.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subhojit Ghosal — IIT Delhi</title>
+  <meta name="description" content="Subhojit Ghosal's personal webpage. Explore my notes, blogs, and quant resources." />
+  <link rel="icon" href="icon.png" type="image/png" />
 
-   <link rel="icon" href="icon.png" type="image/png">
+  <!-- Google Search Console verification -->
+  <meta name="google-site-verification" content="Fp3OKksxpZ-uqfR5jEKOFmoFmmYNAC89cHa2L80L4zU" />
 
-   <!-- Google Search Console verification -->
-   <meta name="google-site-verification" content="Fp3OKksxpZ-uqfR5jEKOFmoFmmYNAC89cHa2L80L4zU" />
+  <!-- Editorial serif & mono fonts (falls back gracefully to Georgia) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
 
-   <link rel="stylesheet" href="style.css">
-   <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="style.css" />
 </head>
-
 <body>
-   <div class="toggle-container">
-      <input type="checkbox" class="checkbox" id="checkbox">
-      <label for="checkbox" class="checkbox-label">
-         <i class="fas fa-moon"></i>
-         <i class="fas fa-sun"></i>
-         <span class="ball"></span>
-      </label>
-   </div>
+  <!-- Sticky Running Head Bar -->
+  <header class="book-header">
+    <div class="header-inner">
+      <a href="#cover" class="brand-mark">Subhojit Ghosal</a>
 
-   <h1 class="terminal-heading">
-      <span class="prompt">&gt;</span> <span class="typewriter-text"></span><span class="cursor">_</span>
-   </h1>
-
-   <nav>
-      <ul class="nav-menu">
-         <li><a href="https://github.com/subhojit-ghosal-iitd/subhojit-notes-iitd" class="nav-button">Access My
-               Notes</a></li>
-         <li><a href="https://github.com/subhojit-ghosal-iitd/Blogs" class="nav-button">My Blogs</a></li>
-         <li><a href="quant_resources.html" class="nav-button">Quant Resources</a></li>
-      </ul>
-   </nav>
-
-   <div class="content">
-      <div class="left">
-         <img src="your-photo.jpeg" alt="Subhojit's Photo" class="photo">
-      </div>
-      <div class="right">
-
-         <div class="bio-box">
-            <h2>About Me</h2>
-            <p>
-               Hello! I'm Subhojit Ghosal - welcome to my corner of the internet.<br>
-               I have an ongoing love story with mathematics; problems don’t scare me, they flirt.
-               When my mind gets loud, I run - sometimes 15+ km - just me, the road, and my thoughts racing each other.
-               I’m endlessly curious about technology and happiest when I’m building something from nothing.
-               Fast cars, fast ideas, long roads, deep questions - that’s the rhythm I live in.
-            </p>
-         </div>
-         <div class="resume-buttons">
-            <a href="subhojit-cv.pdf" target="_blank" class="resume-button one-page">My Resume</a>
-            <a href="sem-8-class-time-table.pdf" target="_blank" class="resume-button two-page">My Timetable</a>
-            <a href="mailto:subhojitiitd@gmail.com" class="resume-button email-btn">Email Me</a>
-         </div>
+      <div id="running-chapter" class="running-chapter" aria-live="polite">
+        Cover · Title Page
       </div>
 
-   </div>
+      <div class="header-controls">
+        <a href="blogs.html" class="header-nav-link">Blogs</a>
+        <span id="running-page" class="running-page">p. 01</span>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" title="Switch to Candlelight Mode">
+          <span id="theme-icon" aria-hidden="true">☾</span>
+          <span id="theme-label">Candlelight</span>
+        </button>
+      </div>
+    </div>
 
+    <!-- Hairline Reading Progress Bar -->
+    <div class="progress-track" aria-hidden="true">
+      <div id="progress-bar" class="progress-bar"></div>
+    </div>
 
-   <script>
-      const checkbox = document.getElementById("checkbox");
+    <!-- Hanging Bookmark Ribbon (lengthens smoothly while scrolling) -->
+    <div id="bookmark-ribbon" class="bookmark-ribbon" aria-hidden="true">§</div>
+  </header>
 
-      checkbox.addEventListener("change", () => {
-         document.body.classList.toggle("dark-mode");
-      });
-   </script>
+  <main class="book-main">
+    <!-- ==================== COVER & TABLE OF CONTENTS ==================== -->
+    <section id="cover" class="chapter-section cover-section" data-chapter="Cover · Title Page" data-page="p. 01">
+      <div class="institution-label">Indian Institute of Technology Delhi</div>
+      <h1 class="book-title">Subhojit Ghosal</h1>
+      <p class="epigraph-subtitle">
+        <span id="subtitle-rotator">Maths &amp; Computing · IIT Delhi</span>
+      </p>
 
+      <div class="ornament-divider" aria-hidden="true">✦</div>
 
-   <script>
-      // TYPEWRITER EFFECT
-      const textElement = document.querySelector(".typewriter-text");
-      const phrases = ["Subhojit_Ghosal", "Maths_and_Computing", "IIT_Delhi", "Math_Lover", "Trader"];
+      <nav class="toc-block" aria-label="Table of Contents">
+        <h2 class="toc-heading">Contents</h2>
+        <ul class="toc-list">
+          <li>
+            <a href="#about" class="toc-link">
+              <span class="toc-numeral">I.</span>
+              <span class="toc-title">About the Author</span>
+              <span class="toc-dots" aria-hidden="true"></span>
+              <span class="toc-page">02</span>
+            </a>
+          </li>
+          <li>
+            <a href="#works" class="toc-link">
+              <span class="toc-numeral">II.</span>
+              <span class="toc-title">Notes, Blogs &amp; Quant</span>
+              <span class="toc-dots" aria-hidden="true"></span>
+              <span class="toc-page">03</span>
+            </a>
+          </li>
+          <li>
+            <a href="#appendix" class="toc-link">
+              <span class="toc-numeral">III.</span>
+              <span class="toc-title">Appendix &amp; Correspondence</span>
+              <span class="toc-dots" aria-hidden="true"></span>
+              <span class="toc-page">04</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
 
-      let phraseIndex = 0;
-      let charIndex = 0;
-      let isDeleting = false;
+      <a href="#about" class="scroll-cue">
+        <span>Scroll to begin reading</span>
+        <span aria-hidden="true">↓</span>
+      </a>
+    </section>
 
-      function typeEffect() {
-         const currentPhrase = phrases[phraseIndex];
+    <!-- ==================== CHAPTER I — ABOUT THE AUTHOR ==================== -->
+    <section id="about" class="chapter-section" data-chapter="Chapter I · About the Author" data-page="p. 02">
+      <div class="chapter-header ink-reveal">
+        <div class="chapter-kicker">Chapter I</div>
+        <h2 class="chapter-title">Mathematics, Long Roads &amp; Fast Ideas</h2>
+      </div>
 
-         if (isDeleting) {
-            textElement.textContent = currentPhrase.substring(0, charIndex - 1);
-            charIndex--;
-         } else {
-            textElement.textContent = currentPhrase.substring(0, charIndex + 1);
-            charIndex++;
-         }
+      <div class="author-grid">
+        <figure class="portrait-figure ink-reveal">
+          <div class="portrait-frame">
+            <img src="your-photo.jpeg" alt="Portrait of Subhojit Ghosal" class="portrait-img" />
+          </div>
+          <figcaption class="portrait-caption">
+            Fig. 1 — Somewhere between a proof and a 15 km run.
+          </figcaption>
+        </figure>
 
-         let typeSpeed = 100;
+        <div class="author-prose ink-reveal">
+          <p class="drop-cap">
+            Hello! I'm Subhojit Ghosal — welcome to my corner of the internet. I have an ongoing love story with mathematics;<button type="button" class="footnote-ref" data-footnote="1" aria-label="Footnote 1">[1]</button> problems don't scare me, they flirt.
+          </p>
+          <p>
+            When my mind gets loud, I run — sometimes 15+ km<button type="button" class="footnote-ref" data-footnote="2" aria-label="Footnote 2">[2]</button> — just me, the road, and my thoughts racing each other. I'm endlessly curious about technology and happiest when I'm building something from nothing.
+          </p>
+          <blockquote class="epigraph-quote">
+            "Fast cars, fast ideas, long roads, deep questions — that's the rhythm I live in."
+          </blockquote>
 
-         if (isDeleting) {
-            typeSpeed = 50;
-         }
+          <aside class="marginalia-box" aria-label="Marginalia Footnotes">
+            <div class="marginalia-label">Marginalia</div>
+            <div id="fn-1" class="marginalia-item">
+              <span class="marginalia-num">[1]</span>
+              Studying Mathematics &amp; Computing at IIT Delhi — exploring probability, quantitative trading, and building systems from scratch.
+            </div>
+            <div id="fn-2" class="marginalia-item">
+              <span class="marginalia-num">[2]</span>
+              Long-distance running as a quiet way to think clearly and outrun mental noise.
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
 
-         if (!isDeleting && charIndex === currentPhrase.length) {
-            typeSpeed = 2000; // Pause at end of word
-            isDeleting = true;
-         } else if (isDeleting && charIndex === 0) {
-            isDeleting = false;
-            phraseIndex = (phraseIndex + 1) % phrases.length;
-            typeSpeed = 500; // Pause before new word
-         }
+    <!-- ==================== CHAPTER II — NOTES, BLOGS & QUANT ==================== -->
+    <section id="works" class="chapter-section" data-chapter="Chapter II · Notes & Marginalia" data-page="p. 03">
+      <div class="chapter-header ink-reveal">
+        <div class="chapter-kicker">Chapter II</div>
+        <h2 class="chapter-title">Selected Notes, Blogs &amp; Quant Archives</h2>
+      </div>
 
-         setTimeout(typeEffect, typeSpeed);
-      }
+      <div class="index-list ink-reveal">
+        <a href="https://github.com/subhojit-ghosal-iitd/subhojit-notes-iitd" target="_blank" rel="noopener noreferrer" class="index-entry">
+          <div class="index-entry-top">
+            <h3 class="index-entry-title">01. Access My Notes</h3>
+            <span class="index-entry-meta">GitHub ↗</span>
+          </div>
+          <p class="index-entry-desc">
+            Coursework, mathematical proofs, and IIT Delhi study archives curated on GitHub.
+          </p>
+        </a>
 
-      // Start the effect when page loads
-      document.addEventListener('DOMContentLoaded', typeEffect);
-   </script>
+        <a href="blogs.html" class="index-entry">
+          <div class="index-entry-top">
+            <h3 class="index-entry-title">02. My Blogs</h3>
+            <span class="index-entry-meta">Read Essays →</span>
+          </div>
+          <p class="index-entry-desc">
+            Essays and reflections on technology, mathematics, markets, and life — typeset in the same volume.
+          </p>
+        </a>
 
+        <a href="quant_resources.html" class="index-entry">
+          <div class="index-entry-top">
+            <h3 class="index-entry-title">03. Quant Resources</h3>
+            <span class="index-entry-meta">Open Library →</span>
+          </div>
+          <p class="index-entry-desc">
+            Curated probability, stochastic calculus, brainteasers, and quantitative trading preparation.
+          </p>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== APPENDIX — DOCUMENTS & CORRESPONDENCE ==================== -->
+    <section id="appendix" class="chapter-section" data-chapter="Appendix · Correspondence" data-page="p. 04">
+      <div class="chapter-header ink-reveal">
+        <div class="chapter-kicker">Appendix</div>
+        <h2 class="chapter-title">Documents &amp; Correspondence</h2>
+      </div>
+
+      <div class="folio-grid ink-reveal">
+        <a href="subhojit-cv.pdf" target="_blank" rel="noopener noreferrer" class="folio-card">
+          <span class="folio-kicker">Folio A</span>
+          <span class="folio-name">My Resume</span>
+          <span class="folio-sub">subhojit-cv.pdf</span>
+        </a>
+
+        <a href="sem-8-class-time-table.pdf" target="_blank" rel="noopener noreferrer" class="folio-card">
+          <span class="folio-kicker">Folio B</span>
+          <span class="folio-name">My Timetable</span>
+          <span class="folio-sub">sem-8-schedule.pdf</span>
+        </a>
+
+        <a href="mailto:subhojitiitd@gmail.com" class="folio-card">
+          <span class="folio-kicker">Postscript</span>
+          <span class="folio-name">Email Me</span>
+          <span class="folio-sub">subhojitiitd@gmail.com</span>
+        </a>
+      </div>
+
+      <footer class="colophon-footer">
+        <span class="colophon-note">Colophon · Subhojit Ghosal · IIT Delhi, New Delhi</span>
+        <a href="#cover" class="back-to-top">↑ Return to Cover</a>
+      </footer>
+    </section>
+  </main>
+
+  <script src="novel.js"></script>
 </body>
-
 </html>
