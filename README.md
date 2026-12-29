@@ -29,7 +29,6 @@ A pure static HTML, CSS, and vanilla JavaScript personal website hosted on GitHu
 ├── blogs/
 │   ├── index.json               # Blog manifest (post metadata, order, and tag labels)
 │   └── finding-love.html        # Individual essay HTML file
-├── quant_resources.html         # Standalone Quant Resources page
 ├── style.css                    # Shared stylesheet for index.html and blogs.html
 ├── novel.js                     # Theme persistence, calm header, bookmark ribbon, blog loader & filters
 ├── your-photo.jpeg              # Author portrait (Chapter I)
