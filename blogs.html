@@ -10,7 +10,7 @@
   <!-- Matching editorial serif & mono fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -18,7 +18,10 @@
   <!-- Sticky Running Head Bar (identical craft & Candlelight sync with index.html) -->
   <header class="book-header">
     <div class="header-inner">
-      <a href="index.html" class="brand-mark">← Subhojit Ghosal</a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" title="Switch to Candlelight Mode">
+        <span id="theme-icon" aria-hidden="true">☾</span>
+        <span id="theme-label">Candlelight</span>
+      </button>
 
       <div id="running-chapter" class="running-chapter" aria-live="polite">
         Volume II · Essays &amp; Blogs
@@ -27,11 +30,6 @@
       <div class="header-controls">
         <a href="index.html" class="header-nav-link">Home</a>
         <a href="blogs.html" class="header-nav-link active">Blogs</a>
-        <span id="running-page" class="running-page">p. 01</span>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" title="Switch to Candlelight Mode">
-          <span id="theme-icon" aria-hidden="true">☾</span>
-          <span id="theme-label">Candlelight</span>
-        </button>
       </div>
     </div>
 
@@ -49,103 +47,33 @@
     <section id="blogs-top" class="chapter-section blogs-hero" data-chapter="Volume II · Essays & Blogs" data-page="p. 01">
       <div class="institution-label">Volume II · Collected Writings</div>
       <h1 class="book-title">My Blogs</h1>
-      <p class="blogs-intro">
-        Longer thoughts on mathematics, quantitative trading, technology, and the questions that stay with me on 15 km runs.
-      </p>
 
-      <div class="ornament-divider" aria-hidden="true">✦</div>
-
-      <!-- Category Filter Pills -->
-      <div class="filter-bar" role="group" aria-label="Filter essays by topic">
-        <button type="button" class="filter-pill active" data-filter="all">All</button>
-        <button type="button" class="filter-pill" data-filter="life">Life &amp; Reflections</button>
-        <button type="button" class="filter-pill" data-filter="math">Mathematics</button>
-        <button type="button" class="filter-pill" data-filter="quant">Trading &amp; Quant</button>
+      <!-- Category Filter Pills (populated automatically from blogs/index.json) -->
+      <div id="filter-bar" class="filter-bar" role="group" aria-label="Filter essays by topic">
+        <button type="button" class="filter-pill active" data-filter="all" aria-pressed="true">All</button>
       </div>
     </section>
 
     <!-- ==================== ESSAY ARCHIVE ==================== -->
-    <section id="essays" class="chapter-section" style="padding-top: 32px;" data-chapter="Archive · Selected Entries" data-page="p. 02">
+    <section id="essays" class="chapter-section" style="padding-top: 12px;" data-chapter="Archive · Selected Entries" data-page="p. 02">
       <!--
-        TIP FOR EASY EDITING:
-        To add a new blog post, copy one <article class="essay-card"> block below,
-        update data-category ("life", "math", or "quant"), title, date, excerpt, and link.
+        HOW BLOGS ARE MANAGED:
+        1. Write each essay as a standalone HTML snippet inside the `blogs/` folder
+           (e.g., `blogs/my-new-essay.html`).
+        2. Register its filename, title, tags, and short excerpt in `blogs/index.json`.
+        3. `novel.js` automatically builds the filter pills, renders each tile below,
+           and loads the essay HTML on demand when a reader expands the tile.
       -->
+      <div id="essays-list" aria-live="polite"></div>
 
-      <article class="essay-card ink-reveal" data-category="life">
-        <div class="essay-meta-row">
-          <span>Entry 01 · Life &amp; Reflections</span>
-          <span class="essay-date">GitHub Archive</span>
-        </div>
-        <h2 class="essay-title">Finding Love</h2>
-        <p class="essay-excerpt">
-          A personal reflection from my GitHub writings archive — exploring curiosity, connection, and perspective beyond equations.
-        </p>
-        <a href="https://github.com/subhojit-ghosal-iitd/Blogs/tree/main/Finding_Love" target="_blank" rel="noopener noreferrer" class="essay-read-link">
-          Read on GitHub →
-        </a>
-      </article>
-
-      <article class="essay-card ink-reveal" data-category="quant">
-        <div class="essay-meta-row">
-          <span>Entry 02 · Trading &amp; Quant</span>
-          <span class="essay-date">Coming Soon</span>
-        </div>
-        <h2 class="essay-title">Thinking in Expected Value &amp; Edge</h2>
-        <p class="essay-excerpt">
-          Notes on probability, market intuition, risk discipline, and how mathematical thinking shapes decisions under uncertainty.
-        </p>
-        <a href="quant_resources.html" class="essay-read-link">
-          Meanwhile, browse Quant Resources →
-        </a>
-      </article>
-
-      <article class="essay-card ink-reveal" data-category="math">
-        <div class="essay-meta-row">
-          <span>Entry 03 · Mathematics</span>
-          <span class="essay-date">GitHub Archive</span>
-        </div>
-        <h2 class="essay-title">IIT Delhi Notes &amp; Mathematical Marginalia</h2>
-        <p class="essay-excerpt">
-          Structured coursework notes, proofs, and problem-solving writeups collected throughout Mathematics &amp; Computing at IIT Delhi.
-        </p>
-        <a href="https://github.com/subhojit-ghosal-iitd/subhojit-notes-iitd" target="_blank" rel="noopener noreferrer" class="essay-read-link">
-          Explore Notes Repository →
-        </a>
-      </article>
-    </section>
-
-    <!-- ==================== ARCHIVE FOOTER ==================== -->
-    <section id="blogs-colophon" class="chapter-section" data-chapter="Colophon · Volume II" data-page="p. 03">
-      <div class="chapter-header ink-reveal">
-        <div class="chapter-kicker">Full Repository</div>
-        <h2 class="chapter-title">More Drafts &amp; Marginalia</h2>
+      <div id="essays-empty" class="essays-empty" hidden>
+        <p>No blogs match all selected tags.</p>
+        <button type="button" id="clear-blog-filters" class="essay-read-link clear-filters-btn">Show all blogs</button>
       </div>
 
-      <div class="folio-grid ink-reveal">
-        <a href="https://github.com/subhojit-ghosal-iitd/Blogs" target="_blank" rel="noopener noreferrer" class="folio-card">
-          <span class="folio-kicker">Archive</span>
-          <span class="folio-name">GitHub Blogs</span>
-          <span class="folio-sub">subhojit-ghosal-iitd/Blogs</span>
-        </a>
-
-        <a href="index.html" class="folio-card">
-          <span class="folio-kicker">Volume I</span>
-          <span class="folio-name">Main Portfolio</span>
-          <span class="folio-sub">Return to index.html</span>
-        </a>
-
-        <a href="mailto:subhojitiitd@gmail.com" class="folio-card">
-          <span class="folio-kicker">Correspondence</span>
-          <span class="folio-name">Write to Me</span>
-          <span class="folio-sub">subhojitiitd@gmail.com</span>
-        </a>
+      <div id="essays-error" class="essays-empty" hidden>
+        <p>Unable to load blog entries right now. If viewing locally, serve the folder over HTTP (e.g. <code>python3 -m http.server</code>).</p>
       </div>
-
-      <footer class="colophon-footer">
-        <span class="colophon-note">Colophon · Volume II · Subhojit Ghosal, IIT Delhi</span>
-        <a href="#blogs-top" class="back-to-top">↑ Back to Top</a>
-      </footer>
     </section>
   </main>
 

@@ -5,46 +5,50 @@
    ========================================================================== */
 
 :root {
-  --paper: #fbf7ef;
-  --paper-alt: #f3ecde;
-  --paper-translucent: rgba(251, 247, 239, 0.88);
-  --ink: #241b13;
-  --ink-soft: #3c2f23;
-  --ink-muted: #72604d;
-  --rule: #dfd3be;
-  --rule-strong: #c8b79c;
-  --accent: #8b261d;
-  --accent-hover: #6f1d16;
-  --accent-soft: rgba(139, 38, 29, 0.08);
-  --highlight: #fef3c7;
-  --shadow-plate: 0 10px 28px rgba(42, 30, 18, 0.12);
-  --gutter-shade: rgba(139, 108, 66, 0.065);
-  --dot-grain: rgba(120, 95, 60, 0.055);
+  /* Daylight — Oxford Stone & Forest */
+  --paper: #f6f4ee;
+  --paper-alt: #ebe8de;
+  --paper-translucent: rgba(246, 244, 238, 0.9);
+  --ink: #1d231e;
+  --ink-soft: #333d35;
+  --ink-muted: #646e66;
+  --rule: #d8d4c8;
+  --rule-strong: #bdb7a6;
+  --accent: #22543d;
+  --accent-hover: #193f2e;
+  --accent-soft: rgba(34, 84, 61, 0.08);
+  --highlight: rgba(34, 84, 61, 0.12);
+  --shadow-plate: 0 10px 28px rgba(24, 34, 26, 0.11);
+  --gutter-shade: rgba(42, 66, 52, 0.055);
+  --dot-grain: rgba(42, 66, 52, 0.05);
 
-  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-body: 'Newsreader', Georgia, 'Times New Roman', serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-cover: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Literata', Georgia, 'Times New Roman', serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --header-height: 58px;
-  --max-width: 780px;
+  --header-height: 62px;
+  --max-width: 1120px;
+  --nav-max-width: 1280px;
 }
 
 body.candlelight {
-  --paper: #161310;
-  --paper-alt: #201b16;
-  --paper-translucent: rgba(22, 19, 16, 0.88);
-  --ink: #ebe2d3;
-  --ink-soft: #d5cab8;
-  --ink-muted: #9e8f7b;
-  --rule: #332b23;
-  --rule-strong: #4a3f34;
-  --accent: #d4a359;
-  --accent-hover: #e3b773;
-  --accent-soft: rgba(212, 163, 89, 0.12);
-  --highlight: rgba(212, 163, 89, 0.18);
-  --shadow-plate: 0 12px 32px rgba(0, 0, 0, 0.45);
-  --gutter-shade: rgba(0, 0, 0, 0.28);
-  --dot-grain: rgba(235, 226, 211, 0.035);
+  /* Candlelight — Velvet Night & Champagne */
+  --paper: #161217;
+  --paper-alt: #201a22;
+  --paper-translucent: rgba(22, 18, 23, 0.9);
+  --ink: #ebe4e8;
+  --ink-soft: #d4cbd1;
+  --ink-muted: #9b8e99;
+  --rule: #332a36;
+  --rule-strong: #4a3d4f;
+  --accent: #d6b892;
+  --accent-hover: #e4caa7;
+  --accent-soft: rgba(214, 184, 146, 0.12);
+  --highlight: rgba(214, 184, 146, 0.18);
+  --shadow-plate: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --gutter-shade: rgba(0, 0, 0, 0.32);
+  --dot-grain: rgba(235, 228, 232, 0.032);
 }
 
 *,
@@ -61,6 +65,7 @@ html {
 body {
   margin: 0;
   padding: 0;
+  overflow-x: clip;
   font-family: var(--font-body);
   background-color: var(--paper);
   color: var(--ink);
@@ -94,11 +99,18 @@ a {
   transition: background-color 0.35s ease, border-color 0.35s ease;
 }
 
+body:not(.scrolled) .book-header {
+  background-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom-color: transparent;
+}
+
 .header-inner {
-  max-width: 920px;
+  max-width: var(--nav-max-width);
   margin: 0 auto;
   height: var(--header-height);
-  padding: 0 24px;
+  padding: 0 36px;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
@@ -122,20 +134,26 @@ a {
 
 .running-chapter {
   font-family: var(--font-body);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   text-transform: uppercase;
   letter-spacing: 0.18em;
   color: var(--ink);
   text-align: center;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.28s ease;
   white-space: nowrap;
+}
+
+body:not(.scrolled) .running-chapter,
+.running-chapter.is-fading {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .header-controls {
   justify-self: end;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 20px;
 }
 
 .header-nav-link {
@@ -154,15 +172,6 @@ a {
   border-bottom-color: var(--accent);
 }
 
-.running-page {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 1rem;
-  color: var(--accent);
-  min-width: 34px;
-  text-align: right;
-}
-
 .theme-toggle {
   appearance: none;
   background: transparent;
@@ -176,6 +185,8 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  justify-self: start;
+  white-space: nowrap;
   transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -206,7 +217,7 @@ a {
 .bookmark-ribbon {
   position: absolute;
   top: 100%;
-  right: 28px;
+  right: 36px;
   width: 28px;
   height: 44px;
   background-color: var(--accent);
@@ -221,7 +232,12 @@ a {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
   pointer-events: none;
-  transition: background-color 0.35s ease, color 0.35s ease;
+  transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.35s ease, color 0.35s ease;
+}
+
+body:not(.scrolled) .bookmark-ribbon {
+  opacity: 0;
+  transform: translateY(-10px);
 }
 
 /* ==========================================================================
@@ -231,7 +247,7 @@ a {
 .book-main {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 28px;
+  padding: 0 36px;
 }
 
 .chapter-section {
@@ -267,19 +283,19 @@ a {
 }
 
 .book-title {
-  font-family: var(--font-display);
-  font-size: clamp(2.8rem, 6vw, 4.2rem);
-  font-weight: 500;
+  font-family: var(--font-cover);
+  font-size: clamp(2.6rem, 5.5vw, 3.9rem);
+  font-weight: 400;
   letter-spacing: 0.01em;
-  line-height: 1.08;
+  line-height: 1.1;
   margin: 0 0 14px;
   color: var(--ink);
 }
 
 .epigraph-subtitle {
-  font-family: var(--font-display);
+  font-family: var(--font-cover);
   font-style: italic;
-  font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+  font-size: clamp(1.18rem, 2.2vw, 1.45rem);
   color: var(--ink-muted);
   margin: 0 0 34px;
   min-height: 1.9em;
@@ -311,7 +327,7 @@ a {
 /* Table of Contents */
 .toc-block {
   width: 100%;
-  max-width: 440px;
+  max-width: 560px;
   text-align: left;
 }
 
@@ -405,23 +421,24 @@ a {
 
 .chapter-title {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4vw, 2.75rem);
-  font-weight: 500;
+  font-size: clamp(1.78rem, 3.5vw, 2.45rem);
+  font-weight: 400;
   font-style: italic;
-  line-height: 1.18;
+  line-height: 1.22;
   margin: 0;
   color: var(--ink);
 }
 
-.author-grid {
-  display: grid;
-  grid-template-columns: 235px 1fr;
-  gap: 44px;
-  align-items: start;
+.author-flow::after {
+  content: "";
+  display: table;
+  clear: both;
 }
 
 .portrait-figure {
-  margin: 0;
+  float: left;
+  width: 290px;
+  margin: 6px 40px 22px 0;
   text-align: center;
 }
 
@@ -452,13 +469,20 @@ a {
 }
 
 .author-prose {
-  font-size: 1.07rem;
+  font-size: 1.12rem;
   line-height: 1.88;
   color: var(--ink-soft);
 }
 
 .author-prose p {
   margin: 0 0 18px;
+}
+
+.author-lead {
+  font-style: italic;
+  font-size: 1.18rem;
+  color: var(--ink);
+  margin-bottom: 22px;
 }
 
 .drop-cap::first-letter {
@@ -540,8 +564,43 @@ a {
 }
 
 /* ==========================================================================
-   CHAPTER II — WORKS, NOTES & BLOGS INDEX
+   CHAPTER II — BLOGS TEASER
    ========================================================================== */
+
+.blogs-teaser {
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 1.12rem;
+  line-height: 1.88;
+  color: var(--ink-soft);
+}
+
+.blogs-teaser p {
+  margin: 0 0 18px;
+}
+
+.editorial-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 10px 24px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  transition: background-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+}
+
+.editorial-cta:hover {
+  background-color: var(--accent);
+  color: var(--paper);
+  transform: translateY(-1px);
+}
 
 .index-list {
   display: flex;
@@ -575,8 +634,8 @@ a {
 
 .index-entry-title {
   font-family: var(--font-display);
-  font-size: 1.48rem;
-  font-weight: 600;
+  font-size: 1.3rem;
+  font-weight: 400;
   color: var(--ink);
   margin: 0;
   transition: color 0.2s ease;
@@ -607,7 +666,7 @@ a {
 .folio-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  gap: 22px;
   margin-bottom: 56px;
 }
 
@@ -616,7 +675,7 @@ a {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 26px 18px;
+  padding: 30px 20px;
   background-color: var(--paper-alt);
   border: 1px solid var(--rule);
   border-radius: 3px;
@@ -639,8 +698,8 @@ a {
 
 .folio-name {
   font-family: var(--font-display);
-  font-size: 1.42rem;
-  font-weight: 600;
+  font-size: 1.3rem;
+  font-weight: 400;
   color: var(--ink);
   margin-bottom: 6px;
 }
@@ -649,6 +708,7 @@ a {
   font-family: var(--font-mono);
   font-size: 0.74rem;
   color: var(--ink-muted);
+  overflow-wrap: anywhere;
 }
 
 .colophon-footer {
@@ -657,14 +717,10 @@ a {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 14px;
   font-size: 0.84rem;
   color: var(--ink-muted);
-}
-
-.colophon-note {
-  font-style: italic;
 }
 
 .back-to-top {
@@ -689,9 +745,9 @@ a {
 }
 
 .blogs-intro {
-  max-width: 560px;
+  max-width: 680px;
   margin: 0 auto 28px;
-  font-size: 1.05rem;
+  font-size: 1.08rem;
   color: var(--ink-muted);
   line-height: 1.75;
 }
@@ -730,53 +786,226 @@ a {
 }
 
 .essay-card {
-  padding: 28px 20px;
+  padding: 28px 18px;
   border-bottom: 1px dotted var(--rule-strong);
-  transition: background-color 0.2s ease;
-  border-radius: 3px;
+  transition: background-color 0.22s ease, border-color 0.22s ease;
+  border-radius: 4px;
 }
 
-.essay-card:first-child {
-  border-top: 1px dotted var(--rule-strong);
+.essay-card:not(.is-expanded) {
+  cursor: pointer;
+}
+
+.essay-card:not(.is-expanded):hover {
+  background-color: var(--accent-soft);
+}
+
+.essay-card:not(.is-expanded):hover .essay-title-btn,
+.essay-card:not(.is-expanded):hover .essay-chevron {
+  color: var(--accent);
 }
 
 .essay-card.hidden-essay {
   display: none;
 }
 
-.essay-meta-row {
+.essay-tags {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: 8px;
-  margin-bottom: 8px;
-  font-size: 0.74rem;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  color: var(--accent);
+  margin-bottom: 12px;
 }
 
-.essay-date {
-  font-family: var(--font-mono);
-  color: var(--ink-muted);
-  letter-spacing: 0.05em;
+.essay-tag {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+  color: var(--accent);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  padding: 3px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.essay-tag:hover {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+.essay-tag.active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
 }
 
 .essay-title {
-  font-family: var(--font-display);
-  font-size: 1.75rem;
-  font-weight: 600;
-  line-height: 1.25;
   margin: 0 0 10px;
+}
+
+.essay-title-btn {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: 1.56rem;
+  font-weight: 400;
+  line-height: 1.3;
   color: var(--ink);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.essay-title-btn:hover,
+.essay-title-btn:focus-visible,
+.essay-card.is-expanded .essay-title-btn {
+  color: var(--accent);
+  outline: none;
+}
+
+.essay-title-btn:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.essay-chevron {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+}
+
+.essay-title-btn:hover .essay-chevron,
+.essay-card.is-expanded .essay-chevron {
+  color: var(--accent);
+}
+
+.essay-card.is-expanded .essay-chevron {
+  transform: rotate(180deg);
 }
 
 .essay-excerpt {
-  margin: 0 0 14px;
+  margin: 0;
   font-size: 1rem;
   line-height: 1.78;
   color: var(--ink-soft);
+}
+
+.essay-card.is-expanded .essay-excerpt {
+  display: none;
+}
+
+/* Inline Downward Expansion */
+.essay-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
+}
+
+.essay-card.is-expanded .essay-collapse {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.essay-full-body {
+  overflow: hidden;
+}
+
+.essay-body-inner {
+  padding-top: 18px;
+  margin-top: 14px;
+  border-top: 1px solid var(--rule);
+  font-size: 1.08rem;
+  line-height: 1.88;
+  color: var(--ink-soft);
+}
+
+.essay-body-inner p {
+  margin: 0 0 18px;
+}
+
+.essay-body-inner h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink);
+  margin: 28px 0 12px;
+}
+
+.essay-body-inner blockquote {
+  margin: 24px 0;
+  padding: 4px 0 4px 20px;
+  border-left: 2px solid var(--accent);
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.essay-body-inner ul,
+.essay-body-inner ol {
+  margin: 0 0 18px;
+  padding-left: 24px;
+}
+
+.essay-body-inner li {
+  margin-bottom: 8px;
+}
+
+.essay-body-inner a {
+  color: var(--accent);
+  border-bottom: 1px solid var(--accent);
+}
+
+.essay-body-inner hr {
+  border: none;
+  border-top: 1px solid var(--rule);
+  width: 72px;
+  margin: 28px 0;
+}
+
+.essay-body-inner code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background-color: var(--paper-alt);
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.essay-loading {
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.essay-collapse-btn {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 6px 0 2px;
+  margin-top: 6px;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.essay-collapse-btn:hover {
+  opacity: 0.72;
 }
 
 .essay-read-link {
@@ -790,6 +1019,26 @@ a {
 
 .essay-read-link:hover {
   border-bottom-color: var(--accent);
+}
+
+.essays-empty {
+  text-align: center;
+  padding: 48px 16px;
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+.essays-empty p {
+  margin: 0 0 12px;
+}
+
+.clear-filters-btn {
+  appearance: none;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--accent);
+  font-family: var(--font-body);
+  cursor: pointer;
 }
 
 /* ==========================================================================
@@ -820,21 +1069,83 @@ a {
 }
 
 /* ==========================================================================
-   RESPONSIVE BREAKPOINTS
+   RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
    ========================================================================== */
 
+/* Tablet (iPad landscape & portrait) */
+@media (max-width: 1024px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  .header-inner {
+    padding: 0 28px;
+  }
+
+  .bookmark-ribbon {
+    right: 24px;
+  }
+
+  .book-main {
+    padding: 0 28px;
+  }
+
+  .chapter-section {
+    padding: 72px 0;
+  }
+
+  .portrait-figure {
+    width: 240px;
+    margin: 6px 30px 18px 0;
+  }
+
+  .folio-grid {
+    gap: 16px;
+  }
+
+  .folio-card {
+    padding: 26px 14px;
+  }
+}
+
+/* Narrow portrait tablet */
+@media (max-width: 820px) {
+  .running-chapter {
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+  }
+
+  .bookmark-ribbon {
+    display: none;
+  }
+}
+
+/* Mobile & small tablets */
 @media (max-width: 760px) {
+  :root {
+    --header-height: 56px;
+  }
+
   .header-inner {
     grid-template-columns: auto 1fr;
-    padding: 0 16px;
+    padding: 0 18px;
   }
 
   .running-chapter {
     display: none;
   }
 
-  .bookmark-ribbon {
-    display: none;
+  .header-controls {
+    gap: 16px;
+  }
+
+  .header-nav-link {
+    padding: 6px 2px;
+  }
+
+  .theme-toggle {
+    padding: 6px 12px;
+    min-height: 36px;
   }
 
   .book-main {
@@ -842,21 +1153,108 @@ a {
   }
 
   .chapter-section {
-    padding: 60px 0;
+    padding: 56px 0;
   }
 
-  .author-grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
+  .cover-section {
+    min-height: calc(100vh - var(--header-height));
+    min-height: calc(100svh - var(--header-height));
+    padding: 36px 0 44px;
+  }
+
+  .institution-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    line-height: 1.5;
+  }
+
+  .book-title {
+    font-size: clamp(2.1rem, 8vw, 2.85rem);
+  }
+
+  .epigraph-subtitle {
+    font-size: 1.08rem;
+    margin-bottom: 26px;
+  }
+
+  .ornament-divider {
+    margin-bottom: 28px;
+  }
+
+  .toc-block {
+    max-width: 100%;
+  }
+
+  .toc-list {
+    gap: 6px;
+  }
+
+  .toc-link {
+    min-height: 44px;
+    align-items: center;
+    font-size: 1rem;
+  }
+
+  .toc-dots {
+    transform: translateY(2px);
+  }
+
+  .scroll-cue {
+    margin-top: 36px;
+    padding: 8px 4px;
+  }
+
+  .chapter-header {
+    margin-bottom: 34px;
+  }
+
+  .chapter-title {
+    font-size: clamp(1.55rem, 6vw, 2rem);
   }
 
   .portrait-figure {
-    max-width: 220px;
-    margin: 0 auto;
+    float: none;
+    width: 100%;
+    max-width: 245px;
+    margin: 0 auto 28px;
+  }
+
+  .author-prose {
+    font-size: 1.02rem;
+    line-height: 1.82;
+  }
+
+  .author-lead {
+    font-size: 1.08rem;
+    margin-bottom: 18px;
+  }
+
+  .drop-cap::first-letter {
+    font-size: 3.4rem;
+    line-height: 0.82;
+    padding-right: 9px;
+    padding-top: 5px;
+  }
+
+  .blogs-teaser {
+    font-size: 1.02rem;
+    line-height: 1.82;
+  }
+
+  .editorial-cta {
+    min-height: 44px;
+    padding: 11px 22px;
   }
 
   .folio-grid {
     grid-template-columns: 1fr;
+    gap: 14px;
+    max-width: 440px;
+    margin: 0 auto 44px;
+  }
+
+  .folio-card {
+    padding: 24px 18px;
   }
 
   .index-entry {
@@ -866,5 +1264,60 @@ a {
   .index-entry-top {
     flex-direction: column;
     gap: 4px;
+  }
+
+  .essay-card {
+    padding: 24px 6px;
+  }
+
+  .essay-title-btn {
+    font-size: 1.38rem;
+  }
+
+  .essay-body-inner {
+    font-size: 1.02rem;
+    line-height: 1.82;
+  }
+}
+
+/* Compact phones (e.g. 375px) */
+@media (max-width: 420px) {
+  .header-inner {
+    padding: 0 14px;
+  }
+
+  .theme-toggle {
+    padding: 5px 10px;
+    font-size: 0.72rem;
+  }
+
+  .header-controls {
+    gap: 12px;
+  }
+
+  .header-nav-link {
+    font-size: 0.72rem;
+    letter-spacing: 0.13em;
+  }
+
+  .book-main {
+    padding: 0 16px;
+  }
+
+  .institution-label {
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+  }
+
+  .book-title {
+    font-size: 2rem;
+  }
+
+  .portrait-figure {
+    max-width: 215px;
+  }
+
+  .drop-cap::first-letter {
+    font-size: 3.1rem;
   }
 }
