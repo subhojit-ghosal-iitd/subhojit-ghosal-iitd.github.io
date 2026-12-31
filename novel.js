@@ -178,6 +178,105 @@
     const postCache = new Map();
     let tagLabels = {};
 
+    const LINK_ICON_SVG =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>' +
+      '<path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>' +
+      '</svg>';
+
+    const CHECK_ICON_SVG =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<polyline points="20 6 9 17 4 12"/>' +
+      '</svg>';
+
+    function getPostSlug(post) {
+      if (post.slug) return String(post.slug).trim();
+      if (post.id) return String(post.id).trim();
+      if (post.file) {
+        return String(post.file)
+          .replace(/\.html?$/i, '')
+          .replace(/^.*\//, '')
+          .trim();
+      }
+      return String(post.title || 'post')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+    }
+
+    function getPostShareUrl(slug) {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('blog');
+      url.searchParams.delete('post');
+      url.hash = encodeURIComponent(slug);
+      return url.toString();
+    }
+
+    async function copyTextToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.top = '-9999px';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      const copied = document.execCommand('copy');
+      document.body.removeChild(textarea);
+      if (!copied) throw new Error('Copy command failed');
+    }
+
+    function getTargetSlugFromUrl() {
+      const rawHash = window.location.hash ? window.location.hash.slice(1) : '';
+      if (rawHash) {
+        try {
+          return decodeURIComponent(rawHash).trim();
+        } catch (err) {
+          return rawHash.trim();
+        }
+      }
+      const params = new URLSearchParams(window.location.search);
+      return (params.get('blog') || params.get('post') || '').trim();
+    }
+
+    function scrollToEssayCard(card) {
+      const header = document.querySelector('.book-header');
+      const headerOffset = header ? header.offsetHeight : 62;
+      const top = card.getBoundingClientRect().top + window.scrollY - headerOffset - 16;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
+
+    function openPostFromUrl() {
+      const target = getTargetSlugFromUrl();
+      if (!target) return;
+
+      const normalizedTarget = target.toLowerCase().replace(/\.html?$/i, '');
+      const cards = Array.from(essaysList.querySelectorAll('.essay-card'));
+      const matchingCard = cards.find((card) => {
+        const slug = (card.dataset.slug || '').toLowerCase();
+        const file = (card.dataset.file || '').toLowerCase().replace(/\.html?$/i, '');
+        return slug === normalizedTarget || file === normalizedTarget;
+      });
+
+      if (!matchingCard) return;
+
+      if (matchingCard.classList.contains('hidden-essay')) {
+        selectedTags.clear();
+        renderBlogFilter();
+      }
+
+      setCardExpanded(matchingCard, true);
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          scrollToEssayCard(matchingCard);
+        });
+      });
+    }
+
     function formatTagLabel(tag) {
       if (tagLabels[tag]) return tagLabels[tag];
       return tag
@@ -320,12 +419,20 @@
     }
 
     function buildEssayCard(post) {
+      const slug = getPostSlug(post);
       const article = document.createElement('article');
       article.className = 'essay-card';
       article.dataset.tags = (post.tags || []).join(' ');
       article.dataset.file = post.file || '';
+      article.dataset.slug = slug;
+      if (slug && !document.getElementById(slug)) {
+        article.id = slug;
+      }
 
-      // Clickable tags row
+      // Top row: clickable tags on the left, copy-link button on the top right
+      const topRow = document.createElement('div');
+      topRow.className = 'essay-card-top';
+
       const tagsWrap = document.createElement('div');
       tagsWrap.className = 'essay-tags';
       tagsWrap.setAttribute('aria-label', 'Post tags');
@@ -342,7 +449,43 @@
         });
         tagsWrap.appendChild(tagBtn);
       });
-      article.appendChild(tagsWrap);
+      topRow.appendChild(tagsWrap);
+
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'essay-copy-btn';
+      const defaultCopyLabel = `Copy link to ${post.title || 'this blog'}`;
+      copyBtn.setAttribute('aria-label', defaultCopyLabel);
+      copyBtn.setAttribute('title', 'Copy link to this blog');
+      copyBtn.innerHTML = `${LINK_ICON_SVG}<span>Copy link</span>`;
+
+      let copyResetTimer = null;
+      copyBtn.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        const shareUrl = getPostShareUrl(slug);
+        if (copyResetTimer) {
+          clearTimeout(copyResetTimer);
+          copyResetTimer = null;
+        }
+        try {
+          await copyTextToClipboard(shareUrl);
+          copyBtn.classList.add('is-copied');
+          copyBtn.setAttribute('aria-label', 'Link copied');
+          copyBtn.innerHTML = `${CHECK_ICON_SVG}<span>Copied</span>`;
+        } catch (err) {
+          copyBtn.classList.remove('is-copied');
+          copyBtn.innerHTML = `${LINK_ICON_SVG}<span>Copy failed</span>`;
+        }
+        copyResetTimer = setTimeout(() => {
+          copyBtn.classList.remove('is-copied');
+          copyBtn.setAttribute('aria-label', defaultCopyLabel);
+          copyBtn.innerHTML = `${LINK_ICON_SVG}<span>Copy link</span>`;
+          copyResetTimer = null;
+        }, 2000);
+      });
+
+      topRow.appendChild(copyBtn);
+      article.appendChild(topRow);
 
       // Heading button
       const heading = document.createElement('h2');
@@ -412,7 +555,7 @@
 
       // Click anywhere on collapsed tile to expand; heading to collapse
       article.addEventListener('click', (e) => {
-        if (e.target.closest('.essay-tag, .essay-collapse-btn, .essay-full-body, a')) return;
+        if (e.target.closest('.essay-tag, .essay-copy-btn, .essay-collapse-btn, .essay-full-body, a')) return;
         const isOpen = article.classList.contains('is-expanded');
         if (!isOpen) {
           setCardExpanded(article, true);
@@ -428,6 +571,8 @@
       clearFiltersBtn.addEventListener('click', () => toggleTag('all'));
     }
 
+    window.addEventListener('hashchange', openPostFromUrl);
+
     (async function initBlogsArchive() {
       try {
         const res = await fetch('./blogs/index.json');
@@ -442,6 +587,7 @@
           essaysList.appendChild(buildEssayCard(post));
         });
         renderBlogFilter();
+        openPostFromUrl();
       } catch (err) {
         if (errorState) errorState.hidden = false;
       }
