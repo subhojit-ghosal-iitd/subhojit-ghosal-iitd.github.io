@@ -1,0 +1,106 @@
+name: Deploy static site to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare site with content-hash cache busting
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import pathlib
+          import re
+          import shutil
+
+          root = pathlib.Path(".")
+          site = root / "_site"
+          if site.exists():
+              shutil.rmtree(site)
+          site.mkdir()
+
+          skip_names = {".git", ".github", "_site", ".DS_Store"}
+          for item in root.iterdir():
+              if item.name in skip_names:
+                  continue
+              dest = site / item.name
+              if item.is_dir():
+                  shutil.copytree(item, dest, ignore=shutil.ignore_patterns(".DS_Store"))
+              else:
+                  shutil.copy2(item, dest)
+
+          # Ensure GitHub Pages serves static files directly without Jekyll processing
+          (site / ".nojekyll").touch()
+
+          hash_cache = {}
+          def file_hash(path: pathlib.Path) -> str:
+              if path not in hash_cache:
+                  hash_cache[path] = hashlib.sha256(path.read_bytes()).hexdigest()[:10]
+              return hash_cache[path]
+
+          attr_pattern = re.compile(r'(\b(?:href|src)=")([^"]+?)(")')
+          skip_prefixes = ("http://", "https://", "//", "mailto:", "tel:", "data:", "javascript:", "#")
+
+          for html_file in sorted(site.glob("*.html")):
+              original = html_file.read_text(encoding="utf-8")
+
+              def replace_attr(match: re.Match) -> str:
+                  prefix, raw_url, suffix = match.groups()
+                  if raw_url.startswith(skip_prefixes):
+                      return match.group(0)
+
+                  path_part = raw_url.split("#", 1)[0].split("?", 1)[0]
+                  if not path_part or path_part.endswith(".html") or path_part.endswith("/"):
+                      return match.group(0)
+
+                  asset_path = (html_file.parent / path_part).resolve()
+                  try:
+                      asset_path.relative_to(site.resolve())
+                  except ValueError:
+                      return match.group(0)
+
+                  if not asset_path.is_file():
+                      return match.group(0)
+
+                  fragment = ""
+                  if "#" in raw_url:
+                      fragment = "#" + raw_url.split("#", 1)[1]
+
+                  versioned = f"{path_part}?v={file_hash(asset_path)}{fragment}"
+                  print(f"  {html_file.name}: {raw_url} -> {versioned}")
+                  return f"{prefix}{versioned}{suffix}"
+
+              updated = attr_pattern.sub(replace_attr, original)
+              html_file.write_text(updated, encoding="utf-8")
+          PY
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

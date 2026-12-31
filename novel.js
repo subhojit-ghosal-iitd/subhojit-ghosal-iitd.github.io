@@ -352,7 +352,7 @@
           .split('/')
           .map((seg) => encodeURIComponent(seg))
           .join('/');
-        const res = await fetch(`./blogs/${safePath}`);
+        const res = await fetch(`./blogs/${safePath}`, { cache: 'no-cache' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const html = extractPostHtml(await res.text());
         postCache.set(file, html);
@@ -575,7 +575,7 @@
 
     (async function initBlogsArchive() {
       try {
-        const res = await fetch('./blogs/index.json');
+        const res = await fetch('./blogs/index.json', { cache: 'no-cache' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         tagLabels = data.tagLabels || {};
