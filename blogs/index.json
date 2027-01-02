@@ -6,12 +6,6 @@
   },
   "posts": [
     {
-      "file": "enemies-in-peace-friends-in-war.html",
-      "title": "Enemies in Peace, Friends in War",
-      "tags": ["life", "math"],
-      "excerpt": "From the 1914 Christmas Truce to 2026's distrust and how game theory explains it..."
-    },
-    {
       "file": "quant-prep.html",
       "title": "Quant Prep",
       "tags": ["quant", "math"],
